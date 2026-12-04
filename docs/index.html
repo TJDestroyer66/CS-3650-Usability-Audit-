@@ -1,9 +1,146 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>StudyFlow</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyFlow helps students organize coursework, deadlines, and task progress.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>StudyFlow | Student Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>StudyFlow Phase 3</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" data-view-link="dashboard" aria-label="StudyFlow dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span><span>StudyFlow</span>
+      </a>
+      <nav class="primary-nav" aria-label="Workspace">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-link active" type="button" data-view-link="dashboard" aria-current="page"><span aria-hidden="true">▦</span> Dashboard</button>
+        <button class="nav-link" type="button" data-view-link="tasks"><span aria-hidden="true">☷</span> All tasks <span class="nav-count" id="nav-all-count">0</span></button>
+        <button class="nav-link" type="button" data-view-link="upcoming"><span aria-hidden="true">◷</span> Upcoming</button>
+        <button class="nav-link" type="button" data-view-link="overdue"><span aria-hidden="true">!</span> Overdue</button>
+        <button class="nav-link" type="button" data-view-link="completed"><span aria-hidden="true">✓</span> Completed</button>
+        <p class="nav-label nav-label-spaced">INSIGHTS</p>
+        <button class="nav-link" type="button" data-view-link="progress"><span aria-hidden="true">▥</span> My progress</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span aria-hidden="true">✦</span><div><strong>One step at a time.</strong><p>Small progress adds up.</p></div></div>
+        <div class="profile"><div class="avatar" aria-hidden="true">ST</div><div><strong>Student</strong><small>My workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR STUDY SPACE</p><h1 id="page-title">Dashboard</h1></div>
+        <div class="top-actions">
+          <button id="reset-demo" class="button ghost small" type="button" title="Restore the starter tasks for the next participant">Reset demo data</button>
+          <button id="add-task-top" class="button primary" type="button"><span aria-hidden="true">＋</span> Add task</button>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view" aria-labelledby="welcome-heading">
+        <div class="welcome-row">
+          <div><h2 id="welcome-heading">Good work starts with a plan.</h2><p class="muted">Keep your coursework clear, organized, and moving forward.</p></div>
+          <div class="date-chip" id="today-label">Today</div>
+        </div>
+        <div class="stats-grid" aria-label="Task summary">
+          <article class="stat-card"><span class="stat-icon lavender" aria-hidden="true">☷</span><div><p>Total tasks</p><strong id="total-count">0</strong><small id="total-caption">Across your courses</small></div></article>
+          <article class="stat-card"><span class="stat-icon mint" aria-hidden="true">✓</span><div><p>Completed</p><strong id="completed-count">0</strong><small>Nice work</small></div></article>
+          <article class="stat-card"><span class="stat-icon peach" aria-hidden="true">◷</span><div><p>Still to do</p><strong id="remaining-count">0</strong><small id="overdue-caption">Keep your momentum</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel main-panel" aria-labelledby="priority-heading">
+            <div class="section-heading"><div><p class="eyebrow">YOUR WORKLOAD</p><h2 id="priority-heading">Tasks to focus on</h2></div><button class="text-button" type="button" data-view-link="tasks">View all tasks <span aria-hidden="true">→</span></button></div>
+            <div id="dashboard-task-list" class="task-list"></div>
+            <div id="dashboard-empty" class="empty-state" hidden><div class="empty-icon" aria-hidden="true">✧</div><h3>You're all caught up</h3><p>Add a task whenever you have something new to work on.</p><button class="button primary" type="button" data-open-create>Create a task</button></div>
+          </section>
+          <section class="panel progress-panel" aria-labelledby="progress-heading">
+            <div class="section-heading"><div><p class="eyebrow">YOUR MOMENTUM</p><h2 id="progress-heading">Task progress</h2></div></div>
+            <div class="progress-ring-wrap"><div class="progress-ring" id="progress-ring"><div><strong id="progress-percent">0%</strong><span>completed</span></div></div></div>
+            <div class="progress-legend"><span><i class="legend-dot done"></i>Completed <strong id="progress-done">0</strong></span><span><i class="legend-dot todo"></i>Remaining <strong id="progress-todo">0</strong></span></div>
+            <div class="upcoming-mini"><div class="section-heading"><h3>Coming up</h3><button class="text-button" type="button" data-view-link="upcoming">See all</button></div><div id="upcoming-mini-list"></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-tasks" class="view" hidden aria-labelledby="tasks-heading">
+        <div class="page-intro"><h2 id="tasks-heading">All tasks</h2><p class="muted">Search, sort, and filter your coursework.</p></div>
+        <div class="panel">
+          <div class="filter-toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search tasks</span><input id="search-input" type="search" placeholder="Search by task, course, or description"></label>
+            <label class="select-label">Course<select id="course-filter"><option value="all">All courses</option></select></label>
+            <label class="select-label">Priority<select id="priority-filter"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+            <label class="select-label">Sort by<select id="sort-select"><option value="due-asc">Due date (soonest)</option><option value="due-desc">Due date (latest)</option><option value="priority">Priority (high first)</option><option value="title">Task title (A–Z)</option></select></label>
+          </div>
+          <div class="list-summary"><span id="list-count">0 tasks</span><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
+          <div id="all-task-list" class="task-list"></div>
+          <div id="all-empty" class="empty-state" hidden><div class="empty-icon" aria-hidden="true">⌕</div><h3>No matching tasks</h3><p>Try changing your search or filters.</p><button class="button secondary" id="empty-clear" type="button">Clear filters</button></div>
+        </div>
+      </section>
+
+      <section id="view-upcoming" class="view" hidden aria-labelledby="upcoming-heading">
+        <div class="page-intro"><h2 id="upcoming-heading">Upcoming deadlines</h2><p class="muted">Your next due dates, ordered from soonest to latest.</p></div>
+        <div class="panel"><div id="upcoming-task-list" class="task-list"></div><div id="upcoming-empty" class="empty-state" hidden><h3>No upcoming tasks</h3><p>You're clear for now. New tasks will appear here.</p></div></div>
+      </section>
+
+      <section id="view-overdue" class="view" hidden aria-labelledby="overdue-heading">
+        <div class="page-intro"><h2 id="overdue-heading">Overdue tasks</h2><p class="muted">Tasks with a due date before today that are not complete.</p></div>
+        <div class="panel"><div id="overdue-task-list" class="task-list"></div><div id="overdue-empty" class="empty-state" hidden><div class="empty-icon">✓</div><h3>No overdue tasks</h3><p>You're up to date. Keep it going!</p></div></div>
+      </section>
+
+      <section id="view-completed" class="view" hidden aria-labelledby="completed-heading">
+        <div class="page-intro"><h2 id="completed-heading">Completed tasks</h2><p class="muted">Look back at what you've accomplished.</p></div>
+        <div class="panel"><div id="completed-task-list" class="task-list"></div><div id="completed-empty" class="empty-state" hidden><h3>No completed tasks yet</h3><p>Finished tasks will show up here.</p></div></div>
+      </section>
+
+      <section id="view-progress" class="view" hidden aria-labelledby="progress-page-heading">
+        <div class="page-intro"><h2 id="progress-page-heading">My progress</h2><p class="muted">A simple overview of your work across all courses.</p></div>
+        <div class="progress-summary-grid">
+          <article class="panel progress-large"><p class="eyebrow">OVERALL COMPLETION</p><div class="progress-ring-wrap"><div class="progress-ring" id="progress-ring-large"><div><strong id="progress-percent-large">0%</strong><span>completed</span></div></div></div><p class="muted" id="progress-description">Complete a task to start building your progress.</p></article>
+          <article class="panel"><p class="eyebrow">BY COURSE</p><h3>Course progress</h3><div id="course-progress-list" class="course-progress-list"></div></article>
+        </div>
+      </section>
+
+      <section class="study-tip" aria-label="Study tip"><div class="tip-icon" aria-hidden="true">✦</div><div><strong>A little progress is still progress.</strong><p>Choose one task and give it your focus for 20 minutes.</p></div><span aria-hidden="true" class="tip-spark">✧</span></section>
+      <footer>StudyFlow Phase 3 prototype <span>·</span> Demo data is stored only in this browser</footer>
+    </main>
+  </div>
+
+  <div id="task-dialog" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Close task form">×</button>
+      <div class="modal-heading"><span class="modal-mark" aria-hidden="true">✦</span><p class="eyebrow">MAKE A PLAN</p><h2 id="dialog-title">Create a new task</h2><p id="dialog-description" class="muted">Break your work into a clear next step.</p></div>
+      <div class="stepper" aria-label="Task creation progress"><div class="step active" data-step-indicator="1"><span>1</span><small>Details</small></div><div class="step-line"></div><div class="step" data-step-indicator="2"><span>2</span><small>Review</small></div></div>
+      <form id="task-form" novalidate>
+        <div id="details-step" class="form-step">
+          <div class="field"><label for="task-title">Task title <span aria-hidden="true">*</span></label><input id="task-title" name="title" maxlength="80" required aria-describedby="title-hint title-error" placeholder="e.g., Finish biology lab report"><div class="field-meta"><small id="title-hint">Use a short, specific title.</small><small id="title-counter">0/80</small></div><p id="title-error" class="field-error" hidden></p></div>
+          <div class="field"><label for="task-course">Course <span aria-hidden="true">*</span></label><input id="task-course" name="course" maxlength="60" required aria-describedby="course-error" placeholder="e.g., Biology 101"><p id="course-error" class="field-error" hidden></p></div>
+          <div class="field"><label for="task-description">Description <span class="optional">(optional)</span></label><textarea id="task-description" name="description" rows="3" maxlength="300" aria-describedby="description-counter" placeholder="Add notes or smaller steps…"></textarea><div class="field-meta"><span></span><small id="description-counter">0/300</small></div></div>
+          <div class="form-row"><div class="field"><label for="task-due">Due date <span aria-hidden="true">*</span></label><input id="task-due" name="due" type="date" required aria-describedby="due-error"><p id="due-error" class="field-error" hidden></p></div>
+            <fieldset class="field priority-field"><legend>Priority <span aria-hidden="true">*</span></legend><div class="priority-options">
+              <label class="priority-option"><input type="radio" name="priority" value="Low"><span class="priority-dot low"></span><span>Low</span></label>
+              <label class="priority-option"><input type="radio" name="priority" value="Medium" checked><span class="priority-dot medium"></span><span>Medium</span></label>
+              <label class="priority-option"><input type="radio" name="priority" value="High"><span class="priority-dot high"></span><span>High</span></label>
+            </div></fieldset>
+          </div>
+          <div class="modal-actions"><button id="cancel-task" class="button secondary" type="button">Cancel</button><button id="continue-review" class="button primary" type="button">Review task <span aria-hidden="true">→</span></button></div>
+        </div>
+        <div id="review-step" class="form-step" hidden><div class="review-banner"><span aria-hidden="true">◎</span><div><strong>Take a quick look</strong><p>Make sure the details look right before saving.</p></div></div><dl id="review-details" class="review-card"></dl><div id="review-error" class="form-alert" role="alert" hidden></div><div class="modal-actions"><button id="back-to-details" class="button secondary" type="button">← Edit details</button><button id="save-task" class="button primary" type="submit">Save task ✓</button></div></div>
+      </form>
+      <div id="status-message" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+  </div>
+
+  <div id="detail-dialog" class="modal-backdrop" hidden>
+    <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button id="close-detail" class="icon-button close-button" type="button" aria-label="Close task details">×</button>
+      <p class="eyebrow">TASK DETAILS</p><h2 id="detail-title">Task details</h2><div id="detail-content" class="detail-content"></div>
+      <div class="detail-actions"><button id="detail-delete" class="button danger-outline" type="button">Delete</button><div><button id="detail-edit" class="button secondary" type="button">Edit task</button><button id="detail-complete" class="button primary" type="button">Mark complete</button></div></div>
+    </section>
+  </div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
