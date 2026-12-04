@@ -1,0 +1,7 @@
+Participant_ID,Task_ID,Task_Time_sec,Task_Success,Error_Count,SEQ_Rating,Assistance,Error_Notes,Think_Aloud_Notes,Moderator_Notes,Session_Total_Time_sec,Session_Total_Error_Count
+P01,Create_Task,,0.5,1,5.9,Yes — moderator assistance to resolve error,,,,240,2
+P01,Find_And_Complete_Task,,0.5,1,6.1,Yes — moderator assistance to resolve error,,,,240,2
+P02,Create_Task,,1.0,0,6.5,No assistance reported,,,,210,1
+P02,Find_And_Complete_Task,,0.5,1,5.7,Yes — moderator assistance to resolve error,,,,210,1
+P03,Create_Task,,1.0,0,5.4,No assistance; successful,,,,180,0
+P03,Find_And_Complete_Task,,1.0,0,6.3,No assistance; successful,,,,180,0

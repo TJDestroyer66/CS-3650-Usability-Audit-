@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Usability Scale (SUS)</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#172033}
+fieldset{border:1px solid #aab3c2;border-radius:8px;margin:1rem 0;padding:1rem}
+legend{font-weight:650;padding:0 .4rem}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin-top:.75rem}
+label.choice{display:flex;gap:.35rem;align-items:center;justify-content:center;border:1px solid #c6ccd6;border-radius:6px;padding:.55rem .25rem}
+button{font:inherit;padding:.7rem 1rem;border-radius:6px;border:1px solid #333;cursor:pointer}
+@media(max-width:560px){.scale{grid-template-columns:1fr}.scale label{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<h1>System Usability Scale (SUS)</h1>
+<p>For each statement, select one response based on your experience using StudyFlow. Choose one answer per statement.</p>
+<form id="susForm">
+<div id="questions"></div>
+<button type="submit">Show responses as CSV</button>
+</form>
+<p id="output" aria-live="polite"></p>
+<script>
+const items = [
+"I think that I would like to use this system frequently.",
+"I found the system unnecessarily complex.",
+"I thought the system was easy to use.",
+"I think that I would need the support of a technical person to be able to use this system.",
+"I found the various functions in this system were well integrated.",
+"I thought there was too much inconsistency in this system.",
+"I would imagine that most people would learn to use this system very quickly.",
+"I found the system very cumbersome to use.",
+"I felt very confident using the system.",
+"I needed to learn a lot of things before I could get going with this system."
+];
+const root=document.getElementById("questions");
+items.forEach((q,i)=>{
+ const fs=document.createElement("fieldset"), legend=document.createElement("legend");
+ legend.textContent=(i+1)+". "+q; fs.appendChild(legend);
+ const scale=document.createElement("div"); scale.className="scale";
+ ["Strongly disagree","Disagree","Neither agree nor disagree","Agree","Strongly agree"].forEach((t,j)=>{
+  const lab=document.createElement("label"); lab.className="choice";
+  const radio=document.createElement("input"); radio.type="radio"; radio.name="q"+(i+1); radio.value=String(j+1); radio.required=true;
+  lab.append(radio,document.createTextNode((j+1)+" — "+t)); scale.appendChild(lab);
+ });
+ fs.appendChild(scale); root.appendChild(fs);
+});
+document.getElementById("susForm").addEventListener("submit",e=>{
+ e.preventDefault(); const vals=items.map((_,i)=>new FormData(e.target).get("q"+(i+1)));
+ const csv="Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10\n"+vals.join(",");
+ document.getElementById("output").textContent="Copy this response row into your private research data file: "+csv;
+});
+</script>
+</body>
+</html>
