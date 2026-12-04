@@ -52,3 +52,7 @@ At the top of the app, select **Reset demo data** and confirm. This replaces the
 ## Phase 3 accessibility update
 
 The included `styles.css` contains the contrast-color adjustments made after the initial WAVE Dashboard scan. The post-remediation Dashboard scan reported zero contrast errors. See `../accessibility_audit/audit_results.md` for the documented results and limitations.
+
+## Live prototype
+
+[Open the StudyFlow Phase 3 prototype](https://tjdestroyer66.github.io/Phase1-Usability-Audit-/)
