@@ -18,7 +18,7 @@ This folder contains the Phase 3 prototype, accessibility audit evidence, usabil
 ## Project links
 
 - **GitHub repository:** https://github.com/TJDestroyer66/Phase1-Usability-Audit-
-- **Phase 3 hosted prototype:** Not yet deployed. The existing GitHub Pages link points to the earlier prototype; publish this Phase 3 `phase3_prototype/` build before listing a hosted URL.
+- **Phase 3 hosted prototype:** https://tjdestroyer66.github.io/Phase1-Usability-Audit-/
 
 ## Run the prototype
 
